@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=SunSky
+Comment=Lightweight Dynamic Island for Desktop
+Exec=sunsky-egui
+Icon=sunsky
+Terminal=false
+Type=Application
+Categories=Utility;
+StartupNotify=false

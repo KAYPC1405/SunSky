@@ -1,0 +1,22 @@
+# Maintainer: Kayylee
+pkgname=sunsky-egui
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Lightweight native Rust/egui Dynamic Island desktop app"
+arch=('x86_64')
+license=('MIT')
+depends=('dbus' 'libx11' 'libxkbcommon' 'libglvnd' 'gtk3' 'libappindicator-gtk3')
+makedepends=('rust' 'cargo' 'pkgconf')
+source=()
+
+build() {
+    cd "$startdir/../.."
+    cargo build --release --locked
+}
+
+package() {
+    cd "$startdir/../.."
+    install -Dm755 "target/release/sunsky-egui" "$pkgdir/usr/bin/sunsky-egui"
+    install -Dm644 "app-icon.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/sunsky.png"
+    install -Dm644 "packaging/linux/sunsky.desktop" "$pkgdir/usr/share/applications/sunsky.desktop"
+}

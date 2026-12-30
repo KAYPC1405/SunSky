@@ -1,0 +1,50 @@
+[package]
+name = "sunsky-egui"
+version = "0.1.0"
+edition = "2021"
+authors = ["Lê Thiện Nhân"]
+
+[package.metadata.wix]
+eula = false
+
+[dependencies]
+eframe = "0.31"
+egui = "0.31"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "ico", "bmp"] }
+rfd = "0.15"
+tray-icon = "0.20"
+chrono = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Foundation",
+    "Media_Control",
+    "Storage_Streams",
+] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+mpris = "2"
+
+[target.'cfg(windows)'.build-dependencies]
+winres = "0.1"
+
+[package.metadata.deb]
+name = "sunsky-egui"
+maintainer = "Kayylee"
+section = "utility"
+priority = "optional"
+depends = "$auto, libdbus-1-3, libx11-6, libxkbcommon0, libgtk-3-0, libayatana-appindicator3-1"
+assets = [
+    ["target/release/sunsky-egui", "usr/bin/sunsky-egui", "755"],
+    ["app-icon.png", "usr/share/icons/hicolor/256x256/apps/sunsky.png", "644"],
+    ["packaging/linux/sunsky.desktop", "usr/share/applications/sunsky.desktop", "644"],
+]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
